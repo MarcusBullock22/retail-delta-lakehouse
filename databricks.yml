@@ -1,0 +1,27 @@
+bundle:
+  name: multi-source-retail-etl
+
+variables:
+  cluster_id:
+    description: Dedicated classic AWS cluster configured for retail ETL
+
+resources:
+  jobs:
+    retail:
+      name: Retail revenue snapshot
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: publish
+          existing_cluster_id: ${var.cluster_id}
+          timeout_seconds: 3600
+          spark_python_task:
+            python_file: ./src/transform.py
+            parameters: ["--live"]
+          libraries:
+            - maven:
+                coordinates: org.postgresql:postgresql:42.7.7
+
+targets:
+  dev:
+    default: true
+    mode: development
