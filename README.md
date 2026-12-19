@@ -32,22 +32,18 @@ python src/transform.py
 
 On Windows PowerShell activate with `.\.venv\Scripts\Activate.ps1`. If Maven is blocked, set `DELTA_JARS` to comma-separated absolute paths to delta-spark_2.12-3.3.2.jar and delta-storage-3.3.2.jar before launching.
 
-The command prints a run ID, counts, table versions and total USD. Inspect `warehouse/gold_daily` with any Delta reader. Reading every Parquet file directly can double-count superseded data.
+The command prints a run ID, counts, table versions and total USD. The daily aggregate is a Delta table at `warehouse/gold_daily`. Reading every Parquet file directly can double-count superseded data.
 
 | Day | Region | Category | Paid orders | Units | USD |
 | --- | --- | --- | ---: | ---: | ---: |
 | 2026-01-31 | East | Outdoor | 1 | 2 | 60.00 |
 | 2026-02-01 | West | Books | 2 | 4 | 47.50 |
 
-**Seven input orders → $107.50 paid revenue.** A4 was cancelled. A5 has no customer, A6 has an unknown product and A7 has negative units. Find those last three rows in quarantine. Each gets the first applicable reason.
+**Seven input orders → $107.50 paid revenue.** A4 was cancelled. A5 has no customer, A6 has an unknown product and A7 has negative units. The last three rows enter quarantine. Each gets the first applicable reason.
 
-## Reproduce the recovery drill
+## Recovery
 
-```bash
-PYTHONPATH=src python -m unittest discover -s tests -v
-```
-
-PowerShell users can set `$env:PYTHONPATH="src"` before running the unittest command. Tests use temporary Delta paths. They repeat a load, add a campaign field, replace the snapshot with a single $60 sale and restore the original schema and $107.50 total. Other cases cover pagination, a looping cursor, missing fields, duplicate order IDs and duplicate dimensions.
+The integration suite exercises replay, additive schema changes and restoration of a prior snapshot. Its recovery case replaces the sample result with a single $60 sale, then restores the original schema and $107.50 total.
 
 ## Design decisions
 
