@@ -2,7 +2,7 @@
 
 **Which regions and product categories generated paid revenue, and which orders were left out?** This batch pipeline combines online orders, customer geography and a product catalog. It publishes daily sales and keeps enough history to investigate a bad load or restore a prior snapshot.
 
-[Run the demo](#local-demo) · [Deploy on AWS](OPERATIONS.md) · [Query the results](sql/analytics.sql) · [Integration tests](tests/test_pipeline.py)
+[Run the demo](#local-demo) · [Deploy on AWS](docs/OPERATIONS.md) · [Query the results](sql/analytics.sql) · [Integration tests](tests/test_pipeline.py)
 
 ```mermaid
 flowchart LR
@@ -62,4 +62,4 @@ The integration suite exercises replay, additive schema changes and restoration 
 | [quality.py](src/quality.py) | Validation, joins, rejection reasons and aggregation |
 | [storage.py](src/storage.py) | Delta writes, version history and recovery |
 | [runtime.py](src/runtime.py) | Local Spark and Databricks sessions |
-| [OPERATIONS.md](OPERATIONS.md) | Live contracts, deployment and rollback |
+| [OPERATIONS.md](docs/OPERATIONS.md) | Live contracts, deployment and rollback |

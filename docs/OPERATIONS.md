@@ -4,9 +4,9 @@ Use an isolated development prefix for the first run. Every run replaces the six
 
 ## Provision the inputs
 
-1. Upload [orders.json](fixtures/orders.json) to an immutable S3 snapshot prefix. Supply newline-delimited JSON with the seven fields shown. Use unique string order IDs, ISO dates, integer units, USD unit prices and lowercase paid or cancelled status. Supply the full history each time. Wait for the producer's completion signal before starting. A partial nonempty snapshot can replace good data.
-2. In a disposable PostgreSQL database, use [customers.sql](sql/customers.sql) to create the example lookup. Grant the job account SELECT on public.customers. Both customer_id and region are text. Configure trusted server CA certificates for JDBC verify-full on the cluster.
-3. Serve [products.json](fixtures/products.json) over HTTPS or point to a matching endpoint. GET accepts a bearer token and optional cursor query parameter. Each page returns an items array of string sku and category pairs and a next_cursor string or null. The driver allows up to 100 pages and 20,000 products. Keep responses small. For larger catalogs, land pages in object storage and remove the forced broadcast.
+1. Upload [orders.json](../fixtures/orders.json) to an immutable S3 snapshot prefix. Supply newline-delimited JSON with the seven fields shown. Use unique string order IDs, ISO dates, integer units, USD unit prices and lowercase paid or cancelled status. Supply the full history each time. Wait for the producer's completion signal before starting. A partial nonempty snapshot can replace good data.
+2. In a disposable PostgreSQL database, use [customers.sql](../sql/customers.sql) to create the example lookup. Grant the job account SELECT on public.customers. Both customer_id and region are text. Configure trusted server CA certificates for JDBC verify-full on the cluster.
+3. Serve [products.json](../fixtures/products.json) over HTTPS or point to a matching endpoint. GET accepts a bearer token and optional cursor query parameter. Each page returns an items array of string sku and category pairs and a next_cursor string or null. The driver allows up to 100 pages and 20,000 products. Keep responses small. For larger catalogs, land pages in object storage and remove the forced broadcast.
 
 ## Configure compute
 
@@ -33,7 +33,7 @@ databricks bundle deploy -t dev
 databricks bundle run -t dev retail
 ```
 
-The bundle runs on demand. The task executes src/transform.py with --live. Review job output and [analytics.sql](sql/analytics.sql) after replacing its example paths. Compare input counts with the producer's control totals before releasing reports. Inspect reject counts and revenue changes from the preceding successful run. Set a schedule only after agreeing on source readiness and acceptable rejection thresholds.
+The bundle runs on demand. The task executes src/transform.py with --live. Review job output and [analytics.sql](../sql/analytics.sql) after replacing its example paths. Compare input counts with the producer's control totals before releasing reports. Inspect reject counts and revenue changes from the preceding successful run. Set a schedule only after agreeing on source readiness and acceptable rejection thresholds.
 
 ## Recovery
 
